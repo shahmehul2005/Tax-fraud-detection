@@ -1,0 +1,25 @@
+MODEL 3 — Temporal Bidirectional LSTM + Self-Attention
+Multiclass GST Fraud Detection (Sequence-based)
+============================================================
+
+Sequence length  : 20
+Total sequences  : Train=48491, Test=14989
+Overall Accuracy : 92.13%
+
+                       precision    recall  f1-score   support
+
+      F1_Fake_Invoice     0.9630    0.9464    0.9546      5499
+    F2_Inflated_Value     0.1321    0.2530    0.1736        83
+  F3_Circular_Trading     0.7484    0.6294    0.6837      1484
+      F4_HSN_Mismatch     0.0510    0.1471    0.0758        34
+ F5_Duplicate_Invoice     0.0149    0.0278    0.0194        36
+        F6_Fake_GSTIN     0.0652    0.1935    0.0976        31
+      F7_Round_Amount     0.2203    0.3611    0.2737        36
+F8_Excessive_Discount     0.1613    0.4348    0.2353        23
+      F9_GST_Mismatch     0.0263    0.0541    0.0354        37
+               Normal     0.9924    0.9883    0.9904      7702
+ Temporal_Hit_and_Run     0.0185    0.0417    0.0256        24
+
+             accuracy                         0.9213     14989
+            macro avg     0.3085    0.3706    0.3241     14989
+         weighted avg     0.9392    0.9213    0.9293     14989

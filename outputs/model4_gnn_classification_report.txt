@@ -1,0 +1,26 @@
+MODEL 4 — Structural GNN Proxy (Spectral Graph Features + XGBoost)
+Multiclass GST Fraud Detection
+============================================================
+
+Graph: 15998 nodes, 49609 edges
+GNN Features: ['Sup_PageRank', 'Sup_Hub', 'Sup_Authority', 'Sup_Katz', 'Sup_Clustering', 'Sup_Between', 'Sup_In_Vol', 'Sup_Out_Vol', 'Sup_In_Cnt', 'Sup_Out_Cnt', 'Sup_InOut_Ratio', 'Buy_PageRank', 'Buy_Authority', 'Buy_Hub', 'Buy_Katz', 'Buy_Clustering']
+
+Overall Accuracy: 85.90%
+
+                       precision    recall  f1-score   support
+
+      F1_Fake_Invoice     0.1392    0.0976    0.1148      2602
+    F2_Inflated_Value     0.9443    0.7226    0.8187      2603
+  F3_Circular_Trading     0.6938    0.8621    0.7688     13206
+      F4_HSN_Mismatch     0.9518    0.7661    0.8489      2578
+ F5_Duplicate_Invoice     0.1667    0.2532    0.2010      2622
+        F6_Fake_GSTIN     0.1416    0.1491    0.1452      2569
+      F7_Round_Amount     0.9466    0.7814    0.8561      2585
+F8_Excessive_Discount     0.9638    0.7434    0.8394      2541
+      F9_GST_Mismatch     0.1596    0.0563    0.0832      2611
+               Normal     0.9584    0.9655    0.9619     98264
+ Temporal_Hit_and_Run     0.1652    0.1127    0.1340      2573
+
+             accuracy                         0.8590    134754
+            macro avg     0.5664    0.5009    0.5247    134754
+         weighted avg     0.8545    0.8590    0.8542    134754

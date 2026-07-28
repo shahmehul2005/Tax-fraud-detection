@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets
+data/*.csv
+!data/.gitkeep
+
+# Model weights and raw CSV outputs
+outputs/*.pth
+outputs/*.h5
+outputs/*.csv
+
+# Allow output reports and images
+!outputs/*.png
+!outputs/*.txt

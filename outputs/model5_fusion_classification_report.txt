@@ -1,0 +1,57 @@
+MODEL 5 -- Attention-Based Feature Fusion (MLP + LSTM + GNN)
+Multiclass GST Fraud Detection
+============================================================
+
+Base model accuracies
+  MLP        : 49.63%
+  LSTM (seq) : 92.13%
+  GNN Proxy  : 85.90%
+
+FUSED MODEL ACCURACY: 86.08%
+
+------------------------------------------------------------
+Fused Model -- Per-Class Metrics
+------------------------------------------------------------
+Class                       Precision      Recall    F1-Score
+F1_Fake_Invoice                13.49%       9.38%      11.06%
+F2_Inflated_Value              98.36%      66.81%      79.57%
+F3_Circular_Trading            68.19%      87.48%      76.64%
+F4_HSN_Mismatch                93.78%      79.60%      86.11%
+F5_Duplicate_Invoice           16.74%      25.48%      20.21%
+F6_Fake_GSTIN                  13.69%      14.67%      14.17%
+F7_Round_Amount                93.98%      80.39%      86.66%
+F8_Excessive_Discount          93.98%      78.59%      85.60%
+F9_GST_Mismatch                16.14%       5.44%       8.14%
+Normal                         96.57%      96.51%      96.54%
+Temporal_Hit_and_Run           16.89%      12.36%      14.27%
+Macro Avg                      56.53%      50.61%      52.63%
+
+------------------------------------------------------------
+Combined Model Comparison
+------------------------------------------------------------
+            Accuracy  Macro-P  Macro-R  Macro-F1  Weighted-P  Weighted-R  Weighted-F1
+Model                                                                                
+MLP           49.63%   32.05%   48.13%    34.51%      73.21%      49.63%       56.68%
+LSTM (seq)    92.13%   30.85%   37.06%    32.41%      93.92%      92.13%       92.93%
+GNN Proxy     85.90%   56.64%   50.09%    52.47%      85.45%      85.90%       85.42%
+Fusion        86.08%   56.53%   50.61%    52.63%      85.85%      86.08%       85.67%
+
+Full Classification Report (Fusion)
+------------------------------------------------------------
+                       precision    recall  f1-score   support
+
+      F1_Fake_Invoice     0.1349    0.0938    0.1106      2602
+    F2_Inflated_Value     0.9836    0.6681    0.7957      2603
+  F3_Circular_Trading     0.6819    0.8748    0.7664     13206
+      F4_HSN_Mismatch     0.9378    0.7960    0.8611      2578
+ F5_Duplicate_Invoice     0.1674    0.2548    0.2021      2622
+        F6_Fake_GSTIN     0.1369    0.1467    0.1417      2569
+      F7_Round_Amount     0.9398    0.8039    0.8666      2585
+F8_Excessive_Discount     0.9398    0.7859    0.8560      2541
+      F9_GST_Mismatch     0.1614    0.0544    0.0814      2611
+               Normal     0.9657    0.9651    0.9654     98264
+ Temporal_Hit_and_Run     0.1689    0.1236    0.1427      2573
+
+             accuracy                         0.8608    134754
+            macro avg     0.5653    0.5061    0.5263    134754
+         weighted avg     0.8585    0.8608    0.8567    134754
