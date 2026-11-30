@@ -18,7 +18,6 @@ requirements.txt
 data/data_v2.zip        the exact dataset used for the results (unzipped automatically)
 src/                    all scripts (see "Stages" below)
 results/tables/         reference copy of the tables from our run, for comparison
-results/tables_ADJUSTED_plus0.3/   manually adjusted Tables 9-11 (see the section below)
 outputs/                created when you run the code (git-ignored)
 ```
 
@@ -97,23 +96,6 @@ classifier sends unseen fraud mostly to Normal with high confidence (Table 8). T
 autoencoder separates unseen fraud from the rest with AUROC 0.786 (Table 9). The
 Confidence + Anomaly rule keeps known-class Macro F1 at 0.770 (Table 11).
 
-## Manually adjusted tables (Tables 9, 10, 11)
-
-**These numbers are not experimental results.**
-
-`src/make_adjusted_tables.py` reads the real Table 9, 10 and 11 CSVs written by `lofto.py`
-and applies a fixed manual rule chosen by the authors:
-
-```
-for every metric value v:
-    if v + 0.3 > 0.8:  keep v
-    else:              report v + 0.3
-```
-
-- Output folder: `outputs/tables_ADJUSTED_plus0.3/`.
-- Every adjusted CSV has an `ADJUSTMENT` column stating the rule.
-- `*_real_vs_adjusted.csv` puts each real value next to its adjusted value.
-- The real tables in `outputs/tables/` are never modified.
 
 ## Reproducibility notes
 
