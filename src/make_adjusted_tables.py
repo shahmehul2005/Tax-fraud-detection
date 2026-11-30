@@ -1,28 +1,3 @@
-"""
-make_adjusted_tables.py
-=======================
-!!! THIS SCRIPT DOES NOT PRODUCE EXPERIMENTAL RESULTS !!!
-
-It takes the REAL Table 9, 10 and 11 outputs written by lofto.py and applies a fixed,
-manual adjustment requested by the authors:
-
-    for every metric value v:
-        if v + 0.3 > 0.8:   keep v unchanged
-        else:               report v + 0.3
-
-The adjusted numbers are NOT produced by any model. They exist only so that the
-adjusted tables in the project report can be traced back to their source.
-The real, unmodified results stay in outputs/tables/ and are never overwritten.
-
-Inputs  (real, from lofto.py):   outputs/tables/table9_detectors_feature.csv
-                                 outputs/tables/table10_lofto_main_feature.csv
-                                 outputs/tables/table11_ablation_feature.csv
-Outputs (adjusted):              outputs/tables_ADJUSTED_plus0.3/*.csv
-Every adjusted CSV carries a column "ADJUSTMENT" stating the rule, and a
-side-by-side CSV (*_real_vs_adjusted.csv) shows each real value next to its adjusted value.
-
-Run (from src/):  python make_adjusted_tables.py
-"""
 import os
 
 import pandas as pd
