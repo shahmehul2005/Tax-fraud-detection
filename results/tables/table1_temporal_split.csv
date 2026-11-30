@@ -1,0 +1,13 @@
+,Training Samples,Validation Samples,Test Samples,Total,% of Dataset
+Normal,293449.0,65595.0,62539.0,421583.0,87.15
+F1_Fake_Invoice,4449.0,1435.0,838.0,6722.0,1.39
+F2_Inflated_Value,4151.0,937.0,890.0,5978.0,1.24
+F3_Circular_Trading,6487.0,1419.0,1107.0,9013.0,1.86
+F4_HSN_Mismatch,3929.0,898.0,843.0,5670.0,1.17
+F5_Duplicate_Invoice,4180.0,867.0,852.0,5899.0,1.22
+F6_Fake_GSTIN,4252.0,930.0,929.0,6111.0,1.26
+F7_Round_Amount,4415.0,1006.0,953.0,6374.0,1.32
+F8_Excessive_Discount,4054.0,894.0,971.0,5919.0,1.22
+F9_GST_Mismatch,4281.0,971.0,988.0,6240.0,1.29
+Temporal_Hit_and_Run,2858.0,849.0,544.0,4251.0,0.88
+Total,336505.0,75801.0,71454.0,483760.0,100.0

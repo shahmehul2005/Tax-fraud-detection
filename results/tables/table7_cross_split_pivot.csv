@@ -1,0 +1,8 @@
+,Accuracy,Accuracy,Balanced_Acc,Balanced_Acc,Binary_Fraud_Precision,Binary_Fraud_Precision,Binary_Fraud_Recall,Binary_Fraud_Recall,Macro_F1,Macro_F1,Macro_PR_AUC,Macro_PR_AUC
+Split,Supplier-Disjoint,Temporal,Supplier-Disjoint,Temporal,Supplier-Disjoint,Temporal,Supplier-Disjoint,Temporal,Supplier-Disjoint,Temporal,Supplier-Disjoint,Temporal
+Model,,,,,,,,,,,,
+FUSION,0.961,0.9756,0.8595,0.8411,0.8735,0.9593,0.8086,0.8635,0.8794,0.8632,0.882,0.8615
+GNN,0.9432,0.9427,0.7835,0.865,0.809,0.734,0.7214,0.9086,0.7715,0.7842,0.8036,0.8643
+LSTM,0.8786,0.8841,0.1523,0.2222,0.645,0.6728,0.0645,0.1506,0.1972,0.3025,0.1526,0.2201
+MLP,0.9275,0.9244,0.7472,0.698,0.7232,0.7219,0.7176,0.7386,0.7087,0.6547,0.7605,0.6937
+RULE,0.9075,0.9117,0.3533,0.3485,0.9675,0.9914,0.2683,0.2989,0.3486,0.348,0.3437,0.3426

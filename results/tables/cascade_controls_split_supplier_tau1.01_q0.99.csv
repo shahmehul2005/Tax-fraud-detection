@@ -1,0 +1,4 @@
+Method,Added_TP,Added_FP
+Cascade (gate + autoencoder),13,527
+Classifier uncertainty only (1-P(Normal)),265,527
+"Autoencoder only, no gate",13,527

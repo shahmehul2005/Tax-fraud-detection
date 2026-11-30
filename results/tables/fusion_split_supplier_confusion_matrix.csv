@@ -1,0 +1,12 @@
+,Normal,F1_Fake_Invoice,F2_Inflated_Value,F3_Circular_Trading,F4_HSN_Mismatch,F5_Duplicate_Invoice,F6_Fake_GSTIN,F7_Round_Amount,F8_Excessive_Discount,F9_GST_Mismatch,Temporal_Hit_and_Run
+Normal,68179,0,3,846,79,88,1,60,9,0,69
+F1_Fake_Invoice,1,1002,0,0,0,0,0,0,0,0,0
+F2_Inflated_Value,544,0,590,6,3,0,0,0,0,0,1
+F3_Circular_Trading,957,0,0,927,0,0,0,0,0,0,0
+F4_HSN_Mismatch,142,0,7,0,664,2,0,0,0,0,0
+F5_Duplicate_Invoice,86,0,0,1,2,838,7,0,1,9,0
+F6_Fake_GSTIN,0,0,0,0,0,0,900,0,0,0,0
+F7_Round_Amount,18,0,0,0,0,2,0,911,0,0,0
+F8_Excessive_Discount,62,0,0,0,0,1,0,0,722,0,0
+F9_GST_Mismatch,0,0,0,0,0,0,0,0,0,888,0
+Temporal_Hit_and_Run,78,0,0,0,0,0,0,0,0,0,492
