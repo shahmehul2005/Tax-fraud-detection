@@ -64,7 +64,6 @@ with `--from`.
 | `lofto_supplier` | `lofto.py --split split_supplier` | **Tables 8, 9, 9b, 10, 11** |
 | `lofto_time` | `lofto.py --split split_time` | **Table 13** |
 | `label_scarcity` | `label_scarcity.py` | **Table 14** |
-| `adjusted_tables` | `make_adjusted_tables.py` | manually adjusted copies of Tables 9, 10, 11 (see below) |
 
 Stages ending in `_*` run once for `split_supplier` (supplier-disjoint, main protocol) and
 once for `split_time` (chronological, drift test). All output tables are CSVs in
