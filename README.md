@@ -3,14 +3,36 @@
 B.Tech project, LNMIIT Jaipur. Dhruv Moolchandani, Mehul Shah, Sunidhi Avasthi.
 Guide: Dr. Nirmal Kumar Sivaraman.
 
-This repository reproduces the experiments in the project report:
+> **Current branch: `unsupervised`** — Reproducible v2 pipeline featuring 4-source multimodal fusion and **unsupervised open-set anomaly detection** (LOFTO with Isolation Forest, Autoencoder, and Deep SVDD).
 
-- a synthetic GST invoice ledger (483,760 invoices, Normal + 10 fraud types),
+## Repository Branches
+
+This repository is organized into two branches covering the supervised and unsupervised phases of the project:
+
+| Branch | Focus | Key Components | Dataset & Split |
+|---|---|---|---|
+| **`supervised`** | Closed-set 11-class supervised fraud classification (v1) | `model1_mlp.py`, `model1_xgboost.py`, `model3_lstm.py`, `model4_gnn.py`, `model5_attention_fusion.py` | 134,754 test invoices across 11 classes (`Normal` + 10 fraud types) |
+| **`unsupervised`** *(this branch)* | Reproducible v2 pipeline + **unsupervised open-set anomaly detection** (LOFTO) | `run_all.py`, `lofto.py` (Isolation Forest, Autoencoder, Deep SVDD), `cascade_autoencoder.py`, `fusion.py`, `attention_fusion.py` | `data/data_v2.zip` (483,760 invoices; supplier-disjoint `split_supplier` and chronological `split_time`) |
+
+Switch between branches with:
+
+```bash
+git checkout unsupervised    # reproducible v2 pipeline & unsupervised LOFTO open-set study (this branch)
+git checkout supervised      # closed-set 11-class supervised multimodal ensemble (v1)
+```
+
+---
+
+## Work on This Branch (`unsupervised`)
+
+This branch reproduces the v2 experiments in the project report, pairing four evidence sources and multimodal fusion with an **unsupervised open-set Leave-One-Fraud-Type-Out (LOFTO)** anomaly detection study:
+
+- a synthetic GST invoice ledger (`data/data_v2.zip`, 483,760 invoices, `Normal` + 10 fraud types),
 - four evidence sources (rule detector, tabular MLP, temporal BiLSTM, graph-feature XGBoost),
 - score fusion (XGBoost meta-classifier) and attention fusion,
-- a Leave-One-Fraud-Type-Out (LOFTO) open-set study with three anomaly detectors.
+- a Leave-One-Fraud-Type-Out (LOFTO) open-set study using three unsupervised anomaly detectors (**Isolation Forest**, **Autoencoder**, and **Deep SVDD**) fitted solely on Normal validation rows.
 
-## Repository layout
+### Repository layout
 
 ```
 run_all.py              one command that runs every stage in order
@@ -21,7 +43,7 @@ results/tables/         reference copy of the tables from our run, for compariso
 outputs/                created when you run the code (git-ignored)
 ```
 
-## Setup
+### Setup
 
 Python 3.13 was used. Other recent 3.x versions should work.
 
@@ -33,7 +55,7 @@ pip install -r requirements.txt
 
 Everything runs on CPU. A GPU is used automatically by PyTorch if available.
 
-## Run everything
+### Run everything
 
 ```bash
 python run_all.py            # all stages, in order
@@ -46,7 +68,7 @@ The full pipeline trains every model on both splits and runs 10 LOFTO folds twic
 takes several hours on a CPU. Stages write to `outputs/`, so a failed run can be resumed
 with `--from`.
 
-## Stages and the tables they produce
+### Stages and the tables they produce
 
 | Stage (`run_all.py`) | Script | Produces |
 |---|---|---|
@@ -75,7 +97,7 @@ Two extra scripts are not part of `run_all.py`:
   "Normal" predictions, evaluated on the main fusion model.
 - `detector_training_logs.py`: re-fits the three anomaly detectors with training logs on.
 
-## Main results (supplier-disjoint test set, 79,198 invoices)
+### Main results (supplier-disjoint test set, 79,198 invoices)
 
 | Model | Macro F1 | Balanced acc. | Macro PR-AUC |
 |---|---|---|---|
@@ -95,8 +117,7 @@ classifier sends unseen fraud mostly to Normal with high confidence (Table 8). T
 autoencoder separates unseen fraud from the rest with AUROC 0.786 (Table 9). The
 Confidence + Anomaly rule keeps known-class Macro F1 at 0.770 (Table 11).
 
-
-## Reproducibility notes
+### Reproducibility notes
 
 - All scripts use seed 42. XGBoost and PyTorch on CPU are not bit-for-bit deterministic
   across machines and library versions, so expect small differences in the last digits.
@@ -106,3 +127,9 @@ Confidence + Anomaly rule keeps known-class Macro F1 at 0.770 (Table 11).
   pandas 2.3, so use the zip.
 - The LOFTO classifier is XGBoost on the 52 tabular and graph features, not the full fusion
   model. Retraining every tower ten times would take far longer on CPU.
+
+---
+
+## Summary of the Other Branch (`supervised`)
+
+The `supervised` branch preserves the earlier **v1 closed-set 11-class supervised multimodal classification** pipeline (`src/shared_preprocessing.py`, `src/model1_mlp.py`, `src/model1_xgboost.py`, `src/model3_lstm.py`, `src/model4_gnn.py`, `src/model5_attention_fusion.py`). Evaluated on a 134,754-invoice test set across `Normal` and 10 fraud classes, the Attention Fusion meta-classifier combines the Tabular MLP (49.63% accuracy), Temporal BiLSTM (92.13% sequence-level accuracy), and Structural GNN Proxy (85.90% accuracy) to achieve **86.08% overall accuracy** (**52.63% Macro F1**, **85.67% Weighted F1**). See the `README.md` on the `supervised` branch for full v1 architecture details and per-class results.
